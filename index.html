@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY RAFFSTR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #121212;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            background: #000;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        header p {
+            color: #aaa;
+            font-size: 16px;
+        }
+        
+        .payment-methods {
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+            color: #fff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #00c4ff;
+        }
+        
+        .payment-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 196, 255, 0.2);
+            border-color: #00c4ff;
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            font-size: 28px;
+        }
+        
+        .dana { color: #00c4ff; }
+        .gopay { color: #00a650; }
+        .ovo { color: #4c2a86; }
+        
+        .payment-info {
+            flex: 1;
+        }
+        
+        .payment-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        
+        .payment-number {
+            font-size: 16px;
+            color: #ddd;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .payment-name {
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        .copy-btn {
+            background: #00c4ff;
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #0099cc;
+        }
+        
+        .whatsapp-group {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid #333;
+        }
+        
+        .whatsapp-group h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .whatsapp-group p {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .join-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        
+        .join-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        
+        .join-btn i {
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            background: #000;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #00c4ff;
+            color: #000;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100vw);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 600px) {
+            .payment-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .copy-btn {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Payment Gateway</h1>
+            <p>Lakukan pembayaran melalui metode di bawah ini</p>
+        </header>
+        
+        <div class="payment-methods">
+            <div class="section-title">
+                <i class="fas fa-money-bill-wave"></i>
+                Metode Pembayaran
+            </div>
+            
+            <div class="payment-card">
+                <div class="payment-icon">
+                    <i class="fas fa-wallet dana"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>DANA</h3>
+                    <div class="payment-number">083867468118</div>
+                    <div class="payment-name">a.n Lip</div>
+                </div>
+                <button class="copy-btn" data-number="083867468118">Salin Nomor</button>
+            </div>
+            
+            <div class="payment-card">
+                <div class="payment-icon">
+                    <i class="fab fa-google-wallet gopay"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>GOPAY</h3>
+                    <div class="payment-number">083893476377</div>
+                    <div class="payment-name">a.n RAFFSTR</div>
+                </div>
+                <button class="copy-btn" data-number="083893476377">Salin Nomor</button>
+            </div>
+            
+            <div class="payment-card">
+                <div class="payment-icon">
+                    <i class="fas fa-money-bill ovo"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>OVO</h3>
+                    <div class="payment-number">-</div>
+                    <div class="payment-name">a.n -</div>
+                </div>
+                <button class="copy-btn" data-number="-">Salin Nomor</button>
+            </div>
+            
+            <div class="whatsapp-group">
+                <h2>Bergabung dengan Grup WhatsApp</h2>
+                <p>Dapatkan informasi terbaru dan berinteraksi dengan anggota lainnya</p>
+                <a href="https://chat.whatsapp.com/DGcmlXkxe696UEcqYKscEy" target="_blank" class="join-btn">
+                    <i class="fab fa-whatsapp"></i> Join Grup
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Payment Gateway. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">Nomor berhasil disalin!</div>
+    
+    <script>
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                
+                if (number && number !== '-') {
+                    navigator.clipboard.writeText(number).then(() => {
+                        showNotification();
+                    });
+                }
+            });
+        });
+        
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
